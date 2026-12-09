@@ -25,6 +25,7 @@ import { roundDpr } from '../utils/roundDpr'
 import { stopPropagation } from '../utils/xyflow'
 import { type XYBackground, Background } from './Background'
 import { Base } from './Base'
+import { CachedEdgesLayer } from './CachedEdgesLayer'
 import { MaxZoom, MinZoom } from './const'
 import { getKeyboardZoomAction } from './keyboardZoom'
 import type { BaseEdge, BaseNode } from './types'
@@ -92,6 +93,10 @@ export type BaseXYFlowProps<NodeType extends BaseNode, EdgeType extends BaseEdge
     background?: 'transparent' | 'solid' | XYBackground
     fitViewPadding?: ViewPadding | undefined
     onViewportResize?: undefined | (() => void)
+    /**
+     * Force the cached edge layer on/off. Defaults to WebKit-only.
+     */
+    enableCachedEdges?: boolean | undefined
   }
   & SetRequired<
     Omit<
@@ -131,6 +136,7 @@ export function BaseXYFlow<
     fitViewPadding = 0,
     zoomOnDoubleClick = false,
     onViewportResize,
+    enableCachedEdges,
     onMoveEnd,
     onNodeMouseEnter,
     onNodeMouseLeave,
@@ -309,6 +315,7 @@ export function BaseXYFlow<
     >
       {isBgWithPattern && <Background background={background} />}
       {onViewportResize && <ViewportResizeHanlder onViewportResize={onViewportResize} />}
+      <CachedEdgesLayer enabled={pannable || zoomable ? enableCachedEdges : false} />
       {children}
     </ReactFlow>
   )
